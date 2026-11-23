@@ -56,6 +56,23 @@ const checks = [
       assert(scrollWidth <= innerWidth, `${scrollWidth} > ${innerWidth}`);
     },
   })),
+  {
+    name: "foundation: section ids",
+    run: async (page) => {
+      const ids = await page.$$eval("main > section", (sections) =>
+        sections.map((section) => section.id),
+      );
+      const expected = [
+        "prologue",
+        "author",
+        "akar",
+        "samira-travel",
+        "smilework",
+        "epilogue",
+      ];
+      assert(JSON.stringify(ids) === JSON.stringify(expected), ids);
+    },
+  },
 ];
 
 const browser = await puppeteer.launch({
