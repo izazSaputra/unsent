@@ -10,7 +10,9 @@ const only = onlyIndex === -1 ? null : process.argv[onlyIndex + 1];
 
 const assert = (condition, detail) => {
   if (!condition) {
-    throw new Error(typeof detail === "string" ? detail : JSON.stringify(detail));
+    throw new Error(
+      typeof detail === "string" ? detail : JSON.stringify(detail),
+    );
   }
 };
 // eslint-disable-next-line no-unused-vars -- used by checks added in later tasks
@@ -65,9 +67,9 @@ const checks = [
       const expected = [
         "prologue",
         "author",
-        "akar",
         "samira-travel",
         "smilework",
+        "akar",
         "epilogue",
       ];
       assert(JSON.stringify(ids) === JSON.stringify(expected), ids);
