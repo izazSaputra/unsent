@@ -27,3 +27,6 @@ CLAUDE.md
 .claude/
 docs/superpowers/
 skills-lock.json
+AGENTS.md
+.agents/
+docs/ai/
