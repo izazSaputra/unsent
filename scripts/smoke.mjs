@@ -15,17 +15,19 @@ const assert = (condition, detail) => {
     );
   }
 };
-// eslint-disable-next-line no-unused-vars -- used by checks added in later tasks
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const checks = [
   {
-    name: "foundation: ink background",
+    name: "foundation: paper background",
     run: async (page) => {
+      // The intro starts as a dark blueprint and turns to paper.
+      await page.waitForFunction(() => document.documentElement.dataset.theme !== "dark", { timeout: 10000 });
+      await sleep(1000);
       const bg = await page.evaluate(
         () => getComputedStyle(document.body).backgroundColor,
       );
-      assert(bg === "rgb(21, 26, 61)", bg);
+      assert(bg === "rgb(250, 250, 248)", bg);
     },
   },
   {
@@ -34,11 +36,7 @@ const checks = [
       // fonts.check() returns true for unknown families, so load() each one
       // and treat an empty result as missing.
       const missing = await page.evaluate(async () => {
-        const fonts = [
-          '48px "Big Shoulders Display"',
-          '18px "Newsreader"',
-          '14px "JetBrains Mono"',
-        ];
+        const fonts = ['16px "Geist"', '500 48px "Geist"', '700 48px "Doto"', 'italic 32px "Instrument Serif"'];
         const loaded = await Promise.all(
           fonts.map((font) => document.fonts.load(font)),
         );
@@ -61,8 +59,10 @@ const checks = [
   {
     name: "foundation: section ids",
     run: async (page) => {
-      const ids = await page.$$eval("main > section", (sections) =>
-        sections.map((section) => section.id),
+      // GSAP wraps a pinned section in a .pin-spacer div.
+      const ids = await page.$$eval(
+        "main > section, main > .pin-spacer > section",
+        (sections) => sections.map((section) => section.id),
       );
       const expected = [
         "prologue",
