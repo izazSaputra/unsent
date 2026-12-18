@@ -1,12 +1,29 @@
 :root {
-  --ink: #151a3d;
-  --paper: #e6e9f0;
-  --paper-soft: rgba(230, 233, 240, 0.7);
-  --nib: #c9a34a;
-  --wash: #2c3366;
-  --blot: #0b0d22;
+  color-scheme: light;
 
-  --font-display: "Big Shoulders Display", Impact, sans-serif;
-  --font-prose: "Newsreader", Georgia, serif;
-  --font-code: "JetBrains Mono", ui-monospace, monospace;
+  --paper: #fafaf8;
+  --ink: #151515;
+  --muted: #626262;
+  --line: rgba(21, 21, 21, 0.22);
+  --accent: #fc480e;
+  --accent-ink: #ffffff;
+
+  --gut: clamp(12px, 3vw, 48px);
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-dots: "Doto", var(--font-sans);
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Lights off. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #151515;
+  --ink: #fafaf8;
+  --muted: #9b9b9b;
+  --line: rgba(250, 250, 248, 0.22);
 }
