@@ -6,16 +6,21 @@
     box-sizing: border-box;
 }
 
+/* Keeps the layout from shifting when scrolling is locked during the intro. */
+html {
+    scrollbar-gutter: stable;
+}
+
 * {
     margin: 0;
 }
 
 body {
     min-height: 100vh;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--font-prose);
-    font-size: 1.125rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
 }
@@ -37,12 +42,20 @@ a {
 }
 
 ::selection {
-  background: var(--nib);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* The lights switch turns the page over in a circle (Hero.jsx); the
+   browser's own crossfade is switched off so only the circle shows. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 :focus-visible {
-  outline: 2px solid var(--nib);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
