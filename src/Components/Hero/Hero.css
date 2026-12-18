@@ -1,0 +1,238 @@
+/* Holds the page still while the intro is on screen. */
+html.is-intro {
+  overflow: hidden;
+}
+
+.hero {
+  --bar: 72px;
+  --foot: 28px;
+  --rule: color-mix(in oklab, var(--ink) 13%, transparent);
+  --rule-strong: color-mix(in oklab, var(--ink) 30%, transparent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.hero .wrap {
+  position: relative;
+  width: calc(100% - 2 * var(--gut));
+  margin-inline: auto;
+}
+
+/* The site plan, behind everything. */
+.hero__plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The drafting grid: four bays, three rows, a soft cross at every
+   intersection. */
+
+.hero .hero__grid {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.hero__line {
+  position: absolute;
+  background: var(--rule);
+}
+
+.hero__line.is-frame {
+  background: var(--rule-strong);
+}
+
+.hero__line--v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform-origin: top;
+}
+
+.hero__line--h {
+  left: calc(-1 * var(--gut));
+  right: calc(-1 * var(--gut));
+  height: 1px;
+  transform-origin: left;
+}
+
+.hero__cross {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  translate: -50% -50%;
+}
+
+.hero__cross::before,
+.hero__cross::after {
+  content: "";
+  position: absolute;
+  background: var(--rule-strong);
+}
+
+.hero__cross::before {
+  top: 6px;
+  left: 0;
+  width: 13px;
+  height: 1px;
+}
+
+.hero__cross::after {
+  top: 0;
+  left: 6px;
+  width: 1px;
+  height: 13px;
+}
+
+/* A survey datum target at one grid point. Its inner ring turns slowly,
+   with an orange tick. */
+.hero__datum {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  translate: -50% -50%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero__datum-cross {
+  stroke: var(--rule);
+}
+
+.hero__datum-tip {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.hero__datum-dot {
+  fill: var(--accent);
+  stroke: none;
+}
+
+/* The title, centred in the screen: the wordmark drawn on its construction
+   lines, and the byline under it. */
+.hero__title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: min(2.2vw, 3.4svh);
+  min-height: 0;
+  padding-inline: 14px;
+  font-weight: 500;
+}
+
+.hero__drawing {
+  width: min(94vw, 165svh);
+  overflow: visible;
+}
+
+/* Guides at the cap height, x-height and baseline, running off the page. */
+.hero__guide {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 6 6;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A hairline at each letter's edge, and registration crosses at the word's
+   outer corners (both added by Hero.jsx once the font is in). */
+.hero__edge {
+  stroke: var(--accent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.hero__tick {
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The word twice: an outline that is drawn, and the ink over it. The ink is
+   masked by the lens around the pointer, so the outline shows through. */
+.hero__word {
+  font-family: var(--font-sans);
+  font-size: 300px;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+
+.hero__word--line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 2400;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero__word--ink {
+  fill: var(--ink);
+}
+
+.hero__dot {
+  fill: var(--accent);
+}
+
+/* The byline: an italic serif label between two short orange rules. */
+.hero__byline {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-serif);
+  font-size: min(3vw, 5svh);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 0 2px var(--paper),
+    0 0 10px var(--paper);
+}
+
+.hero__byline::before,
+.hero__byline::after {
+  content: "";
+  width: 1.4em;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    --bar: 60px;
+  }
+
+  .hero__datum {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero__byline {
+    font-size: 4.6vw;
+    white-space: nowrap;
+  }
+}
